@@ -1,0 +1,213 @@
+{
+  "accuracy": 0.9875,
+  "precision": 1.0,
+  "recall": 0.98,
+  "f1_score": 0.9899,
+  "roc_auc": 1.0,
+  "confusion_matrix": {
+    "tp": 49,
+    "tn": 30,
+    "fp": 0,
+    "fn": 1,
+    "matrix": [
+      [
+        30,
+        0
+      ],
+      [
+        1,
+        49
+      ]
+    ]
+  },
+  "cross_validation": {
+    "n_splits": 5,
+    "random_state": 42,
+    "leakage_free": true,
+    "folds": [
+      {
+        "fold": 1,
+        "train_samples": 320,
+        "val_samples": 80,
+        "epochs_trained": 19,
+        "accuracy": 0.9875,
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1_score": 0.9899,
+        "roc_auc": 1.0,
+        "confusion_matrix": {
+          "tp": 49,
+          "tn": 30,
+          "fp": 0,
+          "fn": 1,
+          "matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              1,
+              49
+            ]
+          ]
+        }
+      },
+      {
+        "fold": 2,
+        "train_samples": 320,
+        "val_samples": 80,
+        "epochs_trained": 18,
+        "accuracy": 0.9875,
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1_score": 0.9899,
+        "roc_auc": 1.0,
+        "confusion_matrix": {
+          "tp": 49,
+          "tn": 30,
+          "fp": 0,
+          "fn": 1,
+          "matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              1,
+              49
+            ]
+          ]
+        }
+      },
+      {
+        "fold": 3,
+        "train_samples": 320,
+        "val_samples": 80,
+        "epochs_trained": 21,
+        "accuracy": 0.95,
+        "precision": 1.0,
+        "recall": 0.92,
+        "f1_score": 0.9583,
+        "roc_auc": 0.9993,
+        "confusion_matrix": {
+          "tp": 46,
+          "tn": 30,
+          "fp": 0,
+          "fn": 4,
+          "matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              4,
+              46
+            ]
+          ]
+        }
+      },
+      {
+        "fold": 4,
+        "train_samples": 320,
+        "val_samples": 80,
+        "epochs_trained": 18,
+        "accuracy": 1.0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "roc_auc": 1.0,
+        "confusion_matrix": {
+          "tp": 50,
+          "tn": 30,
+          "fp": 0,
+          "fn": 0,
+          "matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              0,
+              50
+            ]
+          ]
+        }
+      },
+      {
+        "fold": 5,
+        "train_samples": 320,
+        "val_samples": 80,
+        "epochs_trained": 18,
+        "accuracy": 0.9875,
+        "precision": 1.0,
+        "recall": 0.98,
+        "f1_score": 0.9899,
+        "roc_auc": 1.0,
+        "confusion_matrix": {
+          "tp": 49,
+          "tn": 30,
+          "fp": 0,
+          "fn": 1,
+          "matrix": [
+            [
+              30,
+              0
+            ],
+            [
+              1,
+              49
+            ]
+          ]
+        }
+      }
+    ],
+    "mean": {
+      "accuracy": 0.9825,
+      "precision": 1.0,
+      "recall": 0.972,
+      "f1_score": 0.9856,
+      "roc_auc": 0.9999
+    },
+    "std": {
+      "accuracy": 0.017,
+      "precision": 0.0,
+      "recall": 0.0271,
+      "f1_score": 0.0142,
+      "roc_auc": 0.0003
+    }
+  },
+  "dataset_info": {
+    "source": "UCI Machine Learning Repository \u2014 Chronic Kidney Disease (ID 336)",
+    "filename": "uci_chronic_kidney_disease.csv",
+    "sha256": "aa311a75a770e22f401b8ef2e7696f4899b57af983c9f63e894f9746e91bb134",
+    "is_authentic": true,
+    "used_synthetic": false,
+    "total_rows": 400,
+    "train_rows": 320,
+    "test_rows": 80,
+    "feature_count": 24,
+    "missing_values_handled": 1012,
+    "class_distribution": {
+      "ckd": 250,
+      "notckd": 150
+    }
+  },
+  "model_info": {
+    "architecture": "MLPClassifier (64, 32)",
+    "activation": "relu",
+    "optimizer": "adam",
+    "alpha": 0.001,
+    "batch_size": 32,
+    "learning_rate_init": 0.003,
+    "max_iter": 500,
+    "early_stopping": true,
+    "epochs_trained": 28,
+    "final_loss": 0.002648,
+    "dataset_rows": 400,
+    "train_rows": 320,
+    "test_rows": 80,
+    "dataset_source": "UCI Machine Learning Repository \u2014 Chronic Kidney Disease (ID 336)",
+    "is_authentic": true,
+    "used_synthetic": false
+  }
+}

@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chronic Kidney Disease (CKD) Prediction using ANN</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/frontend/style.css?v=2" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true">
+    <span class="orb orb-1"></span>
+    <span class="orb orb-2"></span>
+    <span class="orb orb-3"></span>
+  </div>
+
+  <div class="app-shell">
+    <header class="glass-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 21c-4.5-2.8-7-6.8-7-11.2A4.8 4.8 0 0 1 9.8 5c1.5 0 2.7.7 3.5 1.8.8-1.1 2-1.8 3.5-1.8A4.8 4.8 0 0 1 21.6 9.8c0 4.4-2.5 8.4-7 11.2-.8.5-1.8.5-2.6 0Z"/>
+            <path d="M8.5 12h2l1.2-2.5 1.8 5 1.3-2.5H17"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Chronic Kidney Disease (CKD) Prediction</h1>
+          <p class="subtitle">Artificial Neural Network (MLPClassifier 64 &rarr; 32) Clinical Risk Dashboard</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <nav class="tab-nav" role="tablist" aria-label="Dashboard sections">
+          <button
+            class="tab-btn active"
+            role="tab"
+            aria-selected="true"
+            aria-controls="tab-predictor"
+            data-tab="predictor"
+            type="button"
+          >
+            CKD Predictor
+          </button>
+          <button
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            aria-controls="tab-performance"
+            data-tab="performance"
+            type="button"
+          >
+            Model Performance
+          </button>
+        </nav>
+
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle dark or light mode"
+          title="Switch theme"
+        >
+          <span class="theme-icon" id="theme-icon">&#9790;</span>
+          <span class="theme-label" id="theme-label">Dark</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB 1: CKD PREDICTOR -->
+      <section id="tab-predictor" class="tab-panel active" role="tabpanel">
+        <div class="preset-bar glass-card">
+          <div class="preset-info">
+            <span class="badge-pill">24 UCI Clinical Features</span>
+            <p>Enter patient lab &amp; clinical values below, or load a sample profile for instant testing.</p>
+          </div>
+          <div class="preset-actions">
+            <button type="button" id="btn-sample-ckd" class="btn btn-danger-outline">
+              Load Sample CKD Patient
+            </button>
+            <button type="button" id="btn-sample-healthy" class="btn btn-success-outline">
+              Load Sample Healthy Patient
+            </button>
+            <button type="button" id="btn-reset" class="btn btn-ghost">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <div class="predictor-grid">
+          <form id="ckd-form" class="glass-card form-card" novalidate>
+            <div class="form-section">
+              <h2 class="section-title">Primary Renal &amp; Metabolic Panel</h2>
+              <div class="fields-grid">
+                <div class="field">
+                  <label for="age">Age <span class="unit">(years)</span></label>
+                  <input id="age" name="age" type="number" step="1" min="0" max="120" placeholder="e.g. 48" />
+                </div>
+                <div class="field">
+                  <label for="bp">Blood Pressure <span class="unit">(mm/Hg)</span></label>
+                  <input id="bp" name="bp" type="number" step="1" min="30" max="250" placeholder="e.g. 80" />
+                </div>
+                <div class="field">
+                  <label for="sg">Specific Gravity <span class="unit">(urine)</span></label>
+                  <select id="sg" name="sg">
+                    <option value="">-- Auto / Median --</option>
+                    <option value="1.005">1.005</option>
+                    <option value="1.01">1.010</option>
+                    <option value="1.015">1.015</option>
+                    <option value="1.02">1.020</option>
+                    <option value="1.025">1.025</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="al">Albumin <span class="unit">(0&ndash;5)</span></label>
+                  <select id="al" name="al">
+                    <option value="">-- Auto / Median --</option>
+                    <option value="0">0 (Normal)</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="su">Sugar <span class="unit">(0&ndash;5)</span></label>
+                  <select id="su" name="su">
+                    <option value="">-- Auto / Median --</option>
+                    <option value="0">0 (Normal)</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="bgr">Blood Glucose Random <span class="unit">(mg/dL)</span></label>
+                  <input id="bgr" name="bgr" type="number" step="1" min="20" max="600" placeholder="e.g. 121" />
+                </div>
+                <div class="field">
+                  <label for="bu">Blood Urea <span class="unit">(mg/dL)</span></label>
+                  <input id="bu" name="bu" type="number" step="0.1" min="1" max="400" placeholder="e.g. 36" />
+                </div>
+                <div class="field">
+                  <label for="sc">Serum Creatinine <span class="unit">(mg/dL)</span></label>
+                  <input id="sc" name="sc" type="number" step="0.01" min="0.1" max="30" placeholder="e.g. 1.2" />
+                </div>
+                <div class="field">
+                  <label for="hemo">Hemoglobin <span class="unit">(g/dL)</span></label>
+                  <input id="hemo" name="hemo" type="number" step="0.1" min="2" max="22" placeholder="e.g. 15.4" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2 class="section-title">Electrolytes &amp; Hematology</h2>
+              <div class="fields-grid">
+                <div class="field">
+                  <label for="sod">Sodium <span class="unit">(mEq/L)</span></label>
+                  <input id="sod" name="sod" type="number" step="0.1" min="90" max="180" placeholder="e.g. 138" />
+                </div>
+                <div class="field">
+                  <label for="pot">Potassium <span class="unit">(mEq/L)</span></label>
+                  <input id="pot" name="pot" type="number" step="0.1" min="1.5" max="12" placeholder="e.g. 4.4" />
+                </div>
+                <div class="field">
+                  <label for="pcv">Packed Cell Volume <span class="unit">(%)</span></label>
+                  <input id="pcv" name="pcv" type="number" step="1" min="5" max="65" placeholder="e.g. 44" />
+                </div>
+                <div class="field">
+                  <label for="wc">WBC Count <span class="unit">(cells/cumm)</span></label>
+                  <input id="wc" name="wc" type="number" step="50" min="1000" max="40000" placeholder="e.g. 7800" />
+                </div>
+                <div class="field">
+                  <label for="rc">RBC Count <span class="unit">(millions/cmm)</span></label>
+                  <input id="rc" name="rc" type="number" step="0.1" min="1" max="9" placeholder="e.g. 5.2" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2 class="section-title">Urinalysis &amp; Clinical History</h2>
+              <div class="fields-grid fields-grid-compact">
+                <div class="field">
+                  <label for="htn">Hypertension</label>
+                  <select id="htn" name="htn">
+                    <option value="">-- Auto --</option>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="dm">Diabetes Mellitus</label>
+                  <select id="dm" name="dm">
+                    <option value="">-- Auto --</option>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="cad">Coronary Artery Disease</label>
+                  <select id="cad" name="cad">
+                    <option value="">-- Auto --</option>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="appet">Appetite</label>
+                  <select id="appet" name="appet">
+                    <option value="">-- Auto --</option>
+                    <option value="good">Good</option>
+                    <option value="poor">Poor</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pe">Pedal Edema</label>
+                  <select id="pe" name="pe">
+                    <option value="">-- Auto --</option>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ane">Anemia</label>
+                  <select id="ane" name="ane">
+                    <option value="">-- Auto --</option>
+                    <option value="no">No</option>
+                    <option value="yes">Yes</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rbc">Red Blood Cells (Urine)</label>
+                  <select id="rbc" name="rbc">
+                    <option value="">-- Auto --</option>
+                    <option value="normal">Normal</option>
+                    <option value="abnormal">Abnormal</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pc">Pus Cell</label>
+                  <select id="pc" name="pc">
+                    <option value="">-- Auto --</option>
+                    <option value="normal">Normal</option>
+                    <option value="abnormal">Abnormal</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="pcc">Pus Cell Clumps</label>
+                  <select id="pcc" name="pcc">
+                    <option value="">-- Auto --</option>
+                    <option value="notpresent">Not Present</option>
+                    <option value="present">Present</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="ba">Bacteria</label>
+                  <select id="ba" name="ba">
+                    <option value="">-- Auto --</option>
+                    <option value="notpresent">Not Present</option>
+                    <option value="present">Present</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" id="submit-btn" class="btn btn-primary">
+                <span class="btn-text">Analyze &amp; Predict CKD</span>
+                <span class="spinner hidden" aria-hidden="true"></span>
+              </button>
+            </div>
+          </form>
+
+          <aside class="glass-card result-card" aria-live="polite">
+            <h2 class="section-title">Diagnostic Assessment</h2>
+
+            <div id="result-placeholder" class="result-placeholder">
+              <div class="pulse-ring">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 8v4l2.5 2.5"/>
+                </svg>
+              </div>
+              <h3>Ready for Inference</h3>
+              <p>
+                Fill in the clinical parameters or choose a preset sample profile, then click
+                <strong>Analyze &amp; Predict CKD</strong>. Any omitted fields are imputed automatically
+                using training medians/modes.
+              </p>
+            </div>
+
+            <div id="result-output" class="result-output hidden">
+              <div class="result-top">
+                <span id="risk-badge" class="risk-badge">Low Risk</span>
+                <span class="model-tag">ANN Inference</span>
+              </div>
+
+              <div id="prediction-title" class="prediction-title">No CKD Detected</div>
+
+              <div class="confidence-block">
+                <div class="confidence-header">
+                  <span>Model Confidence</span>
+                  <strong id="confidence-value">0.00%</strong>
+                </div>
+                <div class="progress-track">
+                  <div id="confidence-bar" class="progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="prob-breakdown">
+                <div class="prob-item">
+                  <span class="prob-label">CKD Probability</span>
+                  <strong id="ckd-prob-value">0.00%</strong>
+                </div>
+                <div class="prob-item">
+                  <span class="prob-label">No-CKD Probability</span>
+                  <strong id="healthy-prob-value">0.00%</strong>
+                </div>
+              </div>
+
+              <div id="clinical-note" class="clinical-note"></div>
+            </div>
+
+            <div id="result-error" class="result-error hidden"></div>
+
+            <p class="disclaimer">
+              Note: This ANN decision-support tool is intended for academic and screening research only and does not replace professional medical diagnosis.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- TAB 2: MODEL PERFORMANCE -->
+      <section id="tab-performance" class="tab-panel" role="tabpanel">
+        <div id="metrics-error" class="result-error hidden"></div>
+
+        <div class="glass-card dataset-banner" id="dataset-banner">
+          <div class="dataset-banner-main">
+            <span class="badge-pill" id="dataset-auth-badge">Dataset Provenance</span>
+            <p id="dataset-source-text">Loading training dataset provenance...</p>
+          </div>
+          <div class="meta-pills" id="dataset-meta-pills"></div>
+        </div>
+
+        <div class="section-heading-row">
+          <h2 class="section-title">Independent Test-Set Metrics</h2>
+          <span class="section-subtitle" id="test-split-label">20% Stratified Holdout Split</span>
+        </div>
+
+        <div class="kpi-grid kpi-grid-6" id="kpi-grid">
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Test Accuracy</span>
+            <strong class="kpi-value" id="kpi-accuracy">--</strong>
+            <span class="kpi-sub">Holdout test correctness</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Test Precision</span>
+            <strong class="kpi-value" id="kpi-precision">--</strong>
+            <span class="kpi-sub">Positive predictive value</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Test Recall</span>
+            <strong class="kpi-value" id="kpi-recall">--</strong>
+            <span class="kpi-sub">True CKD sensitivity</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Test F1 Score</span>
+            <strong class="kpi-value" id="kpi-f1">--</strong>
+            <span class="kpi-sub">Harmonic precision/recall</span>
+          </div>
+          <div class="glass-card kpi-card">
+            <span class="kpi-label">Test ROC-AUC</span>
+            <strong class="kpi-value" id="kpi-auc">--</strong>
+            <span class="kpi-sub">Holdout discrimination</span>
+          </div>
+          <div class="glass-card kpi-card kpi-card-cv">
+            <span class="kpi-label">5-Fold CV Accuracy</span>
+            <strong class="kpi-value" id="kpi-cv-accuracy">--</strong>
+            <span class="kpi-sub" id="kpi-cv-accuracy-std">Mean ± Std (Leakage-Free)</span>
+          </div>
+        </div>
+
+        <div class="glass-card meta-strip" id="meta-strip">
+          <div class="meta-pills" id="model-meta-pills"></div>
+          <div class="cm-summary" id="cm-summary"></div>
+        </div>
+
+        <section class="glass-card cv-section" id="cv-section">
+          <div class="plot-header">
+            <h3>5-Fold Stratified Cross-Validation (Leakage-Free)</h3>
+            <span id="cv-summary-subtitle">Per-fold preprocessing fitted on training fold only</span>
+          </div>
+          <div class="meta-pills cv-mean-pills" id="cv-mean-pills"></div>
+          <div class="cv-table-wrap">
+            <table class="cv-table" aria-label="5-Fold Stratified Cross-Validation Results">
+              <thead>
+                <tr>
+                  <th>Fold</th>
+                  <th>Val Samples</th>
+                  <th>Accuracy</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1 Score</th>
+                  <th>ROC-AUC</th>
+                  <th>Epochs</th>
+                </tr>
+              </thead>
+              <tbody id="cv-folds-body">
+                <tr>
+                  <td colspan="8" class="cv-empty">Loading cross-validation results...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <div class="plots-grid">
+          <article class="glass-card plot-card">
+            <div class="plot-header">
+              <h3>Confusion Matrix</h3>
+              <span>Test Set Classification Counts</span>
+            </div>
+            <div class="plot-frame">
+              <img id="img-confusion-matrix" alt="ANN Confusion Matrix Heatmap" loading="lazy" />
+            </div>
+          </article>
+
+          <article class="glass-card plot-card">
+            <div class="plot-header">
+              <h3>ROC Curve</h3>
+              <span>True Positive vs False Positive Rate</span>
+            </div>
+            <div class="plot-frame">
+              <img id="img-roc-curve" alt="ANN ROC Curve" loading="lazy" />
+            </div>
+          </article>
+
+          <article class="glass-card plot-card plot-card-wide">
+            <div class="plot-header">
+              <h3>ANN Training Loss Curve</h3>
+              <span>Cross-Entropy Loss Over Epochs (Early Stopping Enabled)</span>
+            </div>
+            <div class="plot-frame">
+              <img id="img-loss-curve" alt="ANN Training Loss Curve" loading="lazy" />
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/frontend/script.js?v=2"></script>
+</body>
+</html>
